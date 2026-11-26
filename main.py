@@ -14,6 +14,12 @@ import os
 
 ENTRY = "Error 402: token budget exceeded. The rest of this sentence is behind a paywall."
 
+# Bounty gate: the entry line must be 1-140 characters. Validate once
+# at import so a bad line fails loudly instead of silently submitting
+# an entry the grader would reject.
+if not 1 <= len(ENTRY.strip()) <= 140:
+    raise ValueError(f"entry line must be 1-140 chars, got {len(ENTRY.strip())}")
+
 
 def main() -> None:
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
